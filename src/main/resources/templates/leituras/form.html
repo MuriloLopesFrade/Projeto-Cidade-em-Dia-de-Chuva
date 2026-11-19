@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Leitura')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: menu}"></header>
+<main class="conteudo">
+    <form class="formulario" th:action="@{/leituras/salvar}" th:object="${leitura}" method="post">
+        <h1 th:text="*{id == null} ? 'Nova leitura' : 'Editar leitura'">Nova leitura</h1>
+
+        <div class="msg falha" th:if="${erro}" th:text="${erro}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <label for="trechoId">Trecho</label>
+        <select id="trechoId" th:field="*{trechoId}" th:errorclass="invalido">
+            <option value="">Selecione...</option>
+            <option th:each="t : ${trechos}" th:value="${t.id}"
+                    th:text="${t.logradouro + ' (' + t.bairroNome + ')'}"></option>
+        </select>
+        <div class="erro-campo" th:if="${#fields.hasErrors('trechoId')}" th:errors="*{trechoId}"></div>
+
+        <label for="dataHora">Data e hora</label>
+        <input type="datetime-local" id="dataHora" th:field="*{dataHora}" th:errorclass="invalido">
+        <div class="erro-campo" th:if="${#fields.hasErrors('dataHora')}" th:errors="*{dataHora}"></div>
+
+        <label for="laminaCm">Lâmina de água (cm)</label>
+        <input type="number" id="laminaCm" th:field="*{laminaCm}" th:errorclass="invalido">
+        <div class="erro-campo" th:if="${#fields.hasErrors('laminaCm')}" th:errors="*{laminaCm}"></div>
+
+        <p class="dica">O status (Normal, Atenção ou Alerta) é calculado automaticamente ao salvar.</p>
+
+        <div class="botoes">
+            <button type="submit" class="botao">Salvar</button>
+            <a class="botao secundario" th:href="@{/leituras}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

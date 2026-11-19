@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Início')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: menu}"></header>
+<main class="conteudo">
+    <h1>Cidade em Dia de Chuva</h1>
+    <p class="sub">Monitoramento de alagamento das calçadas, trecho a trecho, para apoiar a Defesa Civil.</p>
+
+    <div class="cards">
+        <a class="card link" th:href="@{/bairros}">
+            <strong>Bairros</strong>
+            <span>Cadastro dos bairros e acesso ao painel de cada um.</span>
+        </a>
+        <a class="card link" th:href="@{/trechos}">
+            <strong>Trechos</strong>
+            <span>Trechos de calçada monitorados pelos sensores.</span>
+        </a>
+        <a class="card link" th:href="@{/leituras}">
+            <strong>Leituras</strong>
+            <span>Leituras de nível de água (lâmina em cm).</span>
+        </a>
+    </div>
+</main>
+</body>
+</html>

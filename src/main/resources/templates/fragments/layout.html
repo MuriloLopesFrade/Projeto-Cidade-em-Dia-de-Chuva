@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Cidade em Dia de Chuva'">Cidade em Dia de Chuva</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+
+<body>
+<header th:fragment="menu" class="topo">
+    <div class="topo-conteudo">
+        <a class="marca" th:href="@{/}">Cidade em Dia de Chuva</a>
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/bairros}">Bairros</a>
+            <a th:href="@{/trechos}">Trechos</a>
+            <a th:href="@{/leituras}">Leituras</a>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="mensagens">
+    <div class="msg ok" th:if="${mensagem}" th:text="${mensagem}"></div>
+    <div class="msg falha" th:if="${erro}" th:text="${erro}"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erro')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: menu}"></header>
+<main class="conteudo">
+    <h1>Não foi possível concluir a operação</h1>
+    <div class="msg falha" th:text="${mensagem}">Mensagem de erro</div>
+    <a class="botao secundario" th:href="@{/}">Voltar ao início</a>
+</main>
+</body>
+</html>

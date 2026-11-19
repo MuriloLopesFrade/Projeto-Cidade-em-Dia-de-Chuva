@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bairros')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: menu}"></header>
+<main class="conteudo">
+    <div class="titulo-linha">
+        <h1>Bairros</h1>
+        <a class="botao" th:href="@{/bairros/novo}">+ Novo bairro</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <p class="sub">Ordenados pelo nome.</p>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Zona</th>
+            <th>População</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${bairros}">
+            <td th:text="${b.nome}">Vila Esperança</td>
+            <td th:text="${b.zona}">Leste</td>
+            <td th:text="${b.populacao}">32150</td>
+            <td class="acoes">
+                <a class="botao pequeno secundario" th:href="@{/bairros/{id}/editar(id=${b.id})}">Editar</a>
+                <form th:action="@{/bairros/{id}/excluir(id=${b.id})}" method="post"
+                      onsubmit="return confirm('Excluir este bairro?');">
+                    <button type="submit" class="botao pequeno perigo">Excluir</button>
+                </form>
+                <a class="botao pequeno" th:href="@{/bairros/{id}/painel(id=${b.id})}">Painel</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(bairros)}">
+            <td colspan="4" class="vazio">Nenhum bairro cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

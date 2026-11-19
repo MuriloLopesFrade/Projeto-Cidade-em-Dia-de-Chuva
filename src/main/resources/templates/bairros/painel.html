@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Painel do bairro')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: menu}"></header>
+<main class="conteudo">
+    <h1 th:text="'Painel do bairro ' + ${bairro.nome}">Painel do bairro</h1>
+    <p class="sub">
+        Situação de cada trecho conforme a leitura mais recente.
+        Alerta a partir de <strong th:text="${limiar} + ' cm'">14 cm</strong>.
+    </p>
+
+    <div class="cards">
+        <div class="card numero">
+            <strong th:text="${contagem['NORMAL']}">0</strong>
+            <span>em situação normal</span>
+        </div>
+        <div class="card numero">
+            <strong th:text="${contagem['ATENCAO']}">0</strong>
+            <span>em atenção</span>
+        </div>
+        <div class="card numero">
+            <strong th:text="${contagem['ALERTA']}">0</strong>
+            <span>em alerta</span>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Trecho</th>
+            <th>Tipo de calçada</th>
+            <th>Altitude (m)</th>
+            <th>Última lâmina (cm)</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${itens}">
+            <td th:text="${item.logradouro}">Rua Alta</td>
+            <td th:text="${item.tipoCalcada}">Regular</td>
+            <td th:text="${item.altitude}">755</td>
+            <td th:text="${item.ultimaLamina != null} ? ${item.ultimaLamina} : '—'">5</td>
+            <td>
+                <span th:if="${item.ultimoStatus != null}" class="status"
+                      th:classappend="${'status-' + item.ultimoStatus}"
+                      th:text="${item.ultimoStatus}">NORMAL</span>
+                <span th:if="${item.ultimoStatus == null}" class="sem-leitura">sem leitura</span>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(itens)}">
+            <td colspan="5" class="vazio">Este bairro ainda não tem trechos cadastrados.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a class="botao secundario" th:href="@{/bairros}">Voltar</a>
+</main>
+</body>
+</html>

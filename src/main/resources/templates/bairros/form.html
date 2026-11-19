@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bairro')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: menu}"></header>
+<main class="conteudo">
+    <form class="formulario" th:action="@{/bairros/salvar}" th:object="${bairro}" method="post">
+        <h1 th:text="*{id == null} ? 'Novo bairro' : 'Editar bairro'">Novo bairro</h1>
+
+        <div class="msg falha" th:if="${erro}" th:text="${erro}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" th:field="*{nome}" th:errorclass="invalido">
+        <div class="erro-campo" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+
+        <label for="zona">Zona</label>
+        <select id="zona" th:field="*{zona}" th:errorclass="invalido">
+            <option value="">Selecione...</option>
+            <option th:each="z : ${zonas}" th:value="${z}" th:text="${z}"></option>
+        </select>
+        <div class="erro-campo" th:if="${#fields.hasErrors('zona')}" th:errors="*{zona}"></div>
+
+        <label for="populacao">População</label>
+        <input type="number" id="populacao" th:field="*{populacao}" th:errorclass="invalido">
+        <div class="erro-campo" th:if="${#fields.hasErrors('populacao')}" th:errors="*{populacao}"></div>
+
+        <div class="botoes">
+            <button type="submit" class="botao">Salvar</button>
+            <a class="botao secundario" th:href="@{/bairros}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
